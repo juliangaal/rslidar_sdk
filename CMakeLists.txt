@@ -4,8 +4,9 @@ project(rslidar_sdk)
 
 #=======================================
 # Custom Point Type (XYZI,XYZIRT, XYZIF, XYZIRTF)
+# configurable from command line: colcon build --cmake-args -DPOINT_TYPE=XYZIRT ...
 #=======================================
-set(POINT_TYPE XYZI)
+set(POINT_TYPE "XYZI" CACHE STRING "Point type: XYZI, XYZIRT, XYZIF, XYZIRTF")
 
 option(ENABLE_TRANSFORM "Enable transform functions" OFF)
 if(${ENABLE_TRANSFORM})
